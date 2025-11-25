@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://faisalpaints.com/</loc>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service1.html</loc>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service2.html</loc>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service3.html</loc>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service4.html</loc>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service5.html</loc>
+  </url>
+
+  <url>
+    <loc>https://faisalpaints.com/service6.html</loc>
+  </url>
+
+</urlset>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الترميمات - الإنجاز للدهانات</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* =========== إعدادات عامة حديثة =========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #D2691E;
+            --primary-dark: #8B4513;
+            --secondary: #3498db;
+            --accent: #25D366;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            background: var(--bg);
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+            padding-top: 80px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        /* =========== الشريط العلوي المتطور =========== */
+        .internal-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 18px 0;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .internal-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .internal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            text-align: center;
+            flex: 1;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(-5px);
+        }
+
+        /* =========== هيدر الصفحة =========== */
+        .page-header {
+            width: 100%;
+            height: 60vh;
+            max-height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .page-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        /* =========== عنوان الصفحة =========== */
+        .page-title {
+            text-align: center;
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg) 100%);
+            padding: 40px 20px;
+        }
+
+        .page-title h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--text);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* =========== شبكة صور مربعة (مثال صفحة الترميمات) =========== */
+        .square-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .square-image-container {
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .square-image-container:nth-child(1) { animation-delay: 0.1s; }
+        .square-image-container:nth-child(2) { animation-delay: 0.2s; }
+        .square-image-container:nth-child(3) { animation-delay: 0.3s; }
+        .square-image-container:nth-child(4) { animation-delay: 0.4s; }
+        .square-image-container:nth-child(5) { animation-delay: 0.5s; }
+        .square-image-container:nth-child(6) { animation-delay: 0.6s; }
+        .square-image-container:nth-child(7) { animation-delay: 0.7s; }
+        .square-image-container:nth-child(8) { animation-delay: 0.8s; }
+        .square-image-container:nth-child(9) { animation-delay: 0.9s; }
+        .square-image-container:nth-child(10) { animation-delay: 1s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .square-image-container:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .square-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .square-image-container:hover .square-img {
+            transform: scale(1.15);
+        }
+
+        .square-image-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.85) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .square-image-container:hover::before {
+            opacity: 1;
+        }
+
+        .square-image-container p {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            padding: 20px;
+            margin: 0;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            z-index: 2;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .square-image-container:hover p {
+            transform: translateY(0);
+        }
+
+        /* =========== المحتوى والأزرار =========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page-content {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        .description {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.8;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .pagination span {
+            font-weight: 700;
+            color: var(--text-light);
+            background: var(--bg);
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            color: white;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .call-btn {
+            background: linear-gradient(45deg, var(--secondary), #2980b9);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(45deg, var(--accent), #128C7E);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* =========== أزرار ثابتة محسنة =========== */
+        .fixed-buttons {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .fixed-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            color: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fixed-btn:hover {
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        /* =========== فوتر محسن =========== */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent), var(--primary));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .footer-links, .contact-info {
+            list-style: none;
+        }
+
+        .footer-links li, .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links li:hover {
+            transform: translateX(-5px);
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info {
+            color: #bdc3c7;
+        }
+
+        /* =========== تصميم متجاوب موبايل أولاً =========== */
+        @media (max-width: 768px) {
+            .internal-header h2 {
+                font-size: 1.1rem;
+            }
+
+            .back-btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .page-content {
+                padding: 25px 15px;
+                margin: 20px 10px 0;
+            }
+
+            .actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 30px auto 0;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .fixed-buttons {
+                bottom: 15px;
+                left: 15px;
+            }
+
+            .fixed-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title h1 {
+                font-size: 1.7rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .footer-column h3::after {
+                right: 25%;
+                width: 50%;
+            }
+
+            .contact-info li {
+                justify-content: center;
+            }
+        }
+
+        /* دعم dark mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121212;
+                --card-bg: #1e1e1e;
+                --text: #e0e0e0;
+                --shadow: 0 4px 20px rgba(0,0,0,0.3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ الشريط العلوي الثابت -->
+    <div class="internal-header">
+        <div class="container">
+            <h2>معلم دهانات الرياض أفضل مقاول بويات وترميم بالرياض</h2>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> العودة
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ✅ هيدر الصفحة -->
+        <div class="page-header">
+            <img src="images/renovation-banner.jpg" alt="ترميمات" loading="lazy" 
+                 onerror="this.src='https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=60'">
+        </div>
+
+        <!-- ✅ عنوان الصفحة -->
+        <div class="page-title">
+            <h1>الترميمات</h1>
+        </div>
+
+        <!-- ✅ المحتوى -->
+        <div class="page-content">
+            <p class="description">
+                نقدم <strong>خدمات ترميم متكاملة</strong> للمباني والمنازل القديمة تشمل ترميم الجدران والأسقف 
+                والأرضيات باستخدام أحدث التقنيات والمواد عالية الجودة. نضمن لك إعادة الحياة والجمال 
+                لمنزلك مع ضمان 10 سنوات على جميع أعمال الترميم.
+            </p>
+
+            <!-- ✅ الصور المربعة (خدمات الترميم) -->
+            <div class="square-images-grid">
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-1.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-2.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-3.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-4.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-5.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-6.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-7.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-8.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-9.jpg" loading="lazy" alt=" ">
+                    <p> </p>
+                </div>
+                <div class="square-image-container">
+                    <img class="square-img" src="images/renovation-10.jpg" loading="lazy" alt="  ">
+                    <p> </p>
+                </div>
+            </div>
+
+            <!-- ✅ تنقل بين الصفحات -->
+            <div class="pagination">
+                <span>الخدمة 7 من 7</span>
+                <a href="service6.html" class="btn" style="background: #6c757d;">
+                    <i class="fas fa-chevron-right"></i> السابق
+                </a>
+                <a href="service1.html" class="btn" style="background: #6c757d;">
+                    <i class="fas fa-refresh"></i> العودة للبداية
+                </a>
+            </div>
+
+            <!-- ✅ أزرار اتصال -->
+            <div class="actions">
+                <a href="tel:+966507830442" class="btn call-btn">
+                    <i class="fas fa-phone"></i> اتصل الآن
+                </a>
+                <a href="https://wa.me/+966507830442" target="_blank" class="btn whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ أزرار ثابتة -->
+    <div class="fixed-buttons">
+        <a href="tel:+966507830442" class="fixed-btn call-btn" aria-label="اتصل بنا">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/+966507830442" target="_blank" class="fixed-btn whatsapp-btn" aria-label="واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- ✅ الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>أنواع الدهانات</h3>
+                    <ul class="footer-links">
+                        <li><a href="service1.html">دهانات داخلية</a></li>
+                        <li><a href="service2.html">دهانات خارجية</a></li>
+                        <li><a href="service6.html">دهانات عازلة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="index.html#services">خدماتنا</a></li>
+                        <li><a href="index.html#gallery">معرض الأعمال</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات التواصل</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> <span>00966507830442</span></li>
+                        <li><i class="fas fa-envelope"></i> <span>fyslalhmzy97@gmail.com</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>الرياض، المملكة العربية السعودية</span></li>
+                    </ul>
+                </div>
+            </div>
+
+          <!-- ✅ تصميم وتسويق عبدالشافي عبدالله -->
+<div class="footer-bottom">
+    <p class="footer-credit">
+        <span>تصميم وتسويق:</span>
+        <strong class="footer-name">عبدالشافي عبدالله</strong>
+        <span class="separator">•</span>
+        <a href="tel:00967773444488" class="footer-phone">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.669.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.298-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.297-.01-.466-.01-.169 0-.445.063-.677.315-.232.25-.89.869-.89 2.119 0 1.25.91 2.455 1.036 2.621.125.166 1.79 2.735 4.337 3.838.606.263 1.08.421 1.448.537.608.194 1.16.166 1.598.101.488-.072 1.493-.611 1.703-1.202.21-.591.21-1.097.147-1.203-.062-.105-.232-.166-.529-.315z"/>
+                <path d="M20.52 3.476C18.24 1.195 15.24 0 12.045 0 5.463 0 .104 5.359.104 11.94c0 2.106.558 4.158 1.62 5.96L0 24l6.335-1.66c1.754.945 3.71 1.444 5.71 1.444h.005c6.58 0 11.937-5.359 11.937-11.94 0-3.176-1.237-6.168-3.484-8.425z"/>
+            </svg>
+            00967773444488
+        </a>
+    </p>
+</div>
+
+<style>
+/* أضف هذا في الـ <head> أو ملف CSS */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+.footer-bottom {
+    background: #0f172a;
+    padding: 25px 20px;
+    text-align: center;
+    border-top: 3px solid #25D366;
+}
+
+.footer-credit {
+    margin: 0;
+    font-family: 'Cairo', Tajawal, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    line-height: 1.6;
+}
+
+.footer-name {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.separator {
+    color: #25D366;
+    font-size: 20px;
+}
+
+.footer-phone {
+    color: #25D366;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(37, 211, 102, 0.1);
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.footer-phone:hover {
+    background: rgba(37, 211, 102, 0.2);
+    transform: translateY(-2px);
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .footer-credit {
+        font-size: 13px;
+        gap: 6px;
+    }
+    .footer-name {
+        font-size: 14px;
+    }
+}
+</style>
+</body>
+</html>
